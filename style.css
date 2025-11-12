@@ -1,0 +1,77 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+  animation: fadeIn 3s ease-in-out;
+}
+
+h1 {
+  font-size: 3em;
+  margin-bottom: 15px;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+p {
+  font-size: 1.2em;
+  opacity: 0.8;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff, 0 0 20px #d7aaff; }
+  to { text-shadow: 0 0 20px #fff, 0 0 40px #a17fe0; }
+}
+
+/* Star Layers */
+.stars, .stars2, .stars3 {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-repeat: repeat;
+  background-size: contain;
+  z-index: 0;
+}
+
+.stars {
+  background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+  animation: moveStars 100s linear infinite;
+  opacity: 0.5;
+}
+
+.stars2 {
+  background-image: url('https://www.transparenttextures.com/patterns/tiny-cross.png');
+  animation: moveStars 150s linear infinite reverse;
+  opacity: 0.3;
+}
+
+.stars3 {
+  background-image: url('https://www.transparenttextures.com/patterns/dark-mosaic.png');
+  animation: moveStars 200s linear infinite;
+  opacity: 0.2;
+}
+
+@keyframes moveStars {
+  from { background-position: 0 0; }
+  to { background-position: 10000px 5000px; }
+}
